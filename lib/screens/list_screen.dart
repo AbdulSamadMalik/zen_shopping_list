@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
 import '../models/shopping_item.dart';
 import '../services/list_service.dart';
 import '../widgets/item_tile.dart';
@@ -64,6 +65,8 @@ class ListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
     return Consumer<ListService>(
       builder: (context, listService, _) {
         final list = listService.currentList;
@@ -84,7 +87,9 @@ class ListScreen extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(list.name),
+                  Flexible(
+                    child: Text(list.name, overflow: TextOverflow.ellipsis),
+                  ),
                   const SizedBox(width: 4),
                   const Icon(Icons.edit, size: 18),
                 ],
@@ -146,9 +151,23 @@ class ListScreen extends StatelessWidget {
                 ),
             ],
           ),
-          floatingActionButton: FloatingActionButton(
-            onPressed: () => _addItem(context),
-            child: const Icon(Icons.add),
+          floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+          floatingActionButton: Padding(
+            // padding: const EdgeInsets.only(bottom: 64),
+            // padding: .zero,
+            padding: const EdgeInsets.only(bottom: 12, right: 0),
+            child: FloatingActionButton.extended(
+              extendedPadding: EdgeInsets.only(left: 20, right: 24),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(80),
+              ),
+              foregroundColor: theme.colorScheme.primary,
+              backgroundColor: theme.colorScheme.onPrimary,
+              elevation: 0,
+              icon: const Icon(Icons.add),
+              label: Text('Add New Item'),
+              onPressed: () => _addItem(context),
+            ),
           ),
         );
       },

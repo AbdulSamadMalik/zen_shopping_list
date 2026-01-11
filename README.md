@@ -11,6 +11,8 @@ A fast, minimal, and intuitive shopping list app built with Flutter.
 - **Price tracking**: Optional price per item with totals
 - **Swipe to delete**: Quick item removal
 - **List management**: Rename lists, switch between lists
+- **History view**: Browse all past lists with date-based sorting
+- **Material You navigation**: Beautiful bottom navigation bar
 
 ## Project Structure
 
@@ -22,7 +24,9 @@ lib/
 │   ├── shopping_list.dart # List model with totals
 │   └── shopping_item.dart # Item model
 ├── screens/
+│   ├── home_screen.dart   # Bottom navigation wrapper
 │   ├── list_screen.dart   # Main list view
+│   ├── history_screen.dart # Past lists view
 │   └── add_item_screen.dart # Item entry form
 ├── widgets/
 │   ├── item_tile.dart     # List item display

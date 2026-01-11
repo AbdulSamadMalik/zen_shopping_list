@@ -19,10 +19,11 @@ class TotalBar extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest,
-        border: Border(top: BorderSide(color: theme.dividerColor)),
+        // color: theme.colorScheme.surfaceContainerHighest,
+        color: theme.colorScheme.primaryContainer,
+        // border: Border(top: BorderSide(color: theme.dividerColor)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -35,6 +36,7 @@ class TotalBar extends StatelessWidget {
                 'Cart: $cartItemCount/$itemCount items',
                 style: theme.textTheme.bodySmall,
               ),
+              SizedBox(height: 2),
               Text(
                 '\$${cartTotal.toStringAsFixed(2)} / \$${listTotal.toStringAsFixed(2)}',
                 style: theme.textTheme.titleMedium?.copyWith(

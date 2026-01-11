@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+
 import '../models/shopping_item.dart';
 import '../utils/constants.dart';
 import '../utils/date_utils.dart' as date_utils;
@@ -112,7 +113,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 Expanded(
                   flex: 3,
                   child: DropdownButtonFormField<String>(
-                    value: _selectedUnit,
+                    initialValue: _selectedUnit,
                     decoration: const InputDecoration(
                       labelText: 'Unit',
                       border: OutlineInputBorder(),

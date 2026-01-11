@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+
+import 'screens/home_screen.dart';
 import 'services/list_service.dart';
-import 'screens/list_screen.dart';
 
 class ShoppingListApp extends StatelessWidget {
   const ShoppingListApp({super.key});
@@ -33,7 +34,7 @@ class ShoppingListApp extends StatelessWidget {
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          return const ListScreen();
+          return const HomeScreen();
         },
       ),
     );
