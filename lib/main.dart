@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-void main() {
-  runApp(const MainApp());
-}
+import 'app.dart';
+import 'services/list_service.dart';
+import 'services/storage_service.dart';
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
-    );
-  }
+  final storage = await StorageService.getInstance();
+  final listService = ListService(storage);
+  await listService.initialize();
+
+  runApp(
+    ChangeNotifierProvider.value(
+      value: listService,
+      child: const ShoppingListApp(),
+    ),
+  );
 }
