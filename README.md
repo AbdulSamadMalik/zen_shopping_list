@@ -1,4 +1,4 @@
-# Shopping List App
+# Zen Shopping List
 
 A fast, minimal, and intuitive shopping list app built with Flutter.
 
