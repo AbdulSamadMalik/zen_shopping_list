@@ -142,13 +142,13 @@ class ListScreen extends StatelessWidget {
                         ),
                       ),
               ),
-              if (hasItems)
-                TotalBar(
-                  listTotal: list.totalPrice,
-                  cartTotal: list.cartTotal,
-                  itemCount: list.itemCount,
-                  cartItemCount: list.cartItemCount,
-                ),
+              // if (hasItems)
+              TotalBar(
+                listTotal: list.totalPrice,
+                cartTotal: list.cartTotal,
+                itemCount: list.itemCount,
+                cartItemCount: list.cartItemCount,
+              ),
             ],
           ),
           floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,

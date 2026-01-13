@@ -17,6 +17,7 @@ class TotalBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final hasNoItems = itemCount == 0 && cartItemCount == 0;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
@@ -33,12 +34,16 @@ class TotalBar extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Cart: $cartItemCount/$itemCount items',
+                hasNoItems
+                    ? "Cart Empty"
+                    : 'Cart: $cartItemCount/$itemCount items',
                 style: theme.textTheme.bodySmall,
               ),
               SizedBox(height: 2),
               Text(
-                '\$${cartTotal.toStringAsFixed(2)} / \$${listTotal.toStringAsFixed(2)}',
+                hasNoItems
+                    ? "No Items"
+                    : '\$${cartTotal.toStringAsFixed(2)} / \$${listTotal.toStringAsFixed(2)}',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),
