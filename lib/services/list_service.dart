@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import '../models/shopping_list.dart';
+
 import '../models/shopping_item.dart';
+import '../models/shopping_list.dart';
 import '../utils/date_utils.dart' as date_utils;
 import 'storage_service.dart';
 
@@ -17,7 +18,8 @@ class ListService extends ChangeNotifier {
   Future<void> initialize() async {
     _lists = await _storage.loadLists();
 
-    final String? savedListId = await _storage.getCurrentListId();
+    // final String? savedListId = await _storage.getCurrentListId();
+    final String? savedListId = null;
 
     if (savedListId != null) {
       _currentList = _lists.firstWhere(
