@@ -98,6 +98,13 @@ class ListScreen extends StatelessWidget {
           ),
           body: Column(
             children: [
+              // if (hasItems)
+              TotalBar(
+                listTotal: list.totalPrice,
+                cartTotal: list.cartTotal,
+                itemCount: list.itemCount,
+                cartItemCount: list.cartItemCount,
+              ),
               Expanded(
                 child: hasItems
                     ? ListView.builder(
@@ -142,29 +149,30 @@ class ListScreen extends StatelessWidget {
                         ),
                       ),
               ),
-              // if (hasItems)
-              TotalBar(
-                listTotal: list.totalPrice,
-                cartTotal: list.cartTotal,
-                itemCount: list.itemCount,
-                cartItemCount: list.cartItemCount,
-              ),
             ],
           ),
-          floatingActionButtonLocation: FloatingActionButtonLocation.endDocked,
+          floatingActionButtonLocation:
+              FloatingActionButtonLocation.centerFloat,
           floatingActionButton: Padding(
             // padding: const EdgeInsets.only(bottom: 64),
             // padding: .zero,
             padding: const EdgeInsets.only(bottom: 12, right: 0),
             child: FloatingActionButton.extended(
-              extendedPadding: EdgeInsets.only(left: 20, right: 24),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(80),
-              ),
-              foregroundColor: theme.colorScheme.primary,
-              backgroundColor: theme.colorScheme.onPrimary,
+              extendedPadding: EdgeInsets.symmetric(
+                // vertical: 200,
+              ).copyWith(left: 20, right: 24),
+
+              // shape: RoundedRectangleBorder(
+              //   borderRadius: BorderRadius.circular(80),
+              // ),
+              // foregroundColor: theme.colorScheme.primary,
+              // backgroundColor: theme.colorScheme.onPrimary,
+              // elevation: 1,
               elevation: 0,
-              icon: const Icon(Icons.add),
+              // shape: RoundedSuperellipseBorder(
+              //   borderRadius: BorderRadius.circular(80),
+              // ),
+              icon: const Icon(Icons.add, size: 28),
               label: Text('Add New Item'),
               onPressed: () => _addItem(context),
             ),

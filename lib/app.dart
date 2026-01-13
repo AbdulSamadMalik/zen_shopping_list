@@ -9,6 +9,11 @@ class ShoppingListApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final fabTheme = FloatingActionButtonThemeData(
+      extendedTextStyle: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+      iconSize: 40,
+    );
+
     return MaterialApp(
       title: 'Shopping List',
       debugShowCheckedModeBanner: false,
@@ -18,6 +23,7 @@ class ShoppingListApp extends StatelessWidget {
           brightness: Brightness.light,
         ),
         useMaterial3: true,
+        floatingActionButtonTheme: fabTheme,
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -25,6 +31,7 @@ class ShoppingListApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
+        floatingActionButtonTheme: fabTheme,
       ),
       themeMode: ThemeMode.system,
       home: Consumer<ListService>(

@@ -19,12 +19,16 @@ class TotalBar extends StatelessWidget {
     final theme = Theme.of(context);
     final hasNoItems = itemCount == 0 && cartItemCount == 0;
 
+    final textColor = theme.colorScheme.onPrimaryContainer;
+
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         // color: theme.colorScheme.surfaceContainerHighest,
         color: theme.colorScheme.primaryContainer,
-        // border: Border(top: BorderSide(color: theme.dividerColor)),
+        // border: Border.symmetric(
+        //   horizontal: BorderSide(color: theme.dividerColor),
+        // ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +41,10 @@ class TotalBar extends StatelessWidget {
                 hasNoItems
                     ? "Cart Empty"
                     : 'Cart: $cartItemCount/$itemCount items',
-                style: theme.textTheme.bodySmall,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: textColor.withValues(alpha: 0.8),
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               SizedBox(height: 2),
               Text(
@@ -46,6 +53,7 @@ class TotalBar extends StatelessWidget {
                     : '\$${cartTotal.toStringAsFixed(2)} / \$${listTotal.toStringAsFixed(2)}',
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
+                  color: textColor,
                 ),
               ),
             ],
