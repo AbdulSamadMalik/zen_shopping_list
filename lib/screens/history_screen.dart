@@ -16,25 +16,7 @@ class HistoryScreen extends StatelessWidget {
   }
 
   String _getRelativeDate(DateTime date) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final listDate = DateTime(date.year, date.month, date.day);
-
-    final difference = today.difference(listDate).inDays;
-
-    if (difference == 0) return 'Today';
-    if (difference == 1) return 'Yesterday';
-    if (difference < 7) return '$difference days ago';
-    if (difference < 30) {
-      final weeks = (difference / 7).floor();
-      return weeks == 1 ? '1 week ago' : '$weeks weeks ago';
-    }
-    if (difference < 365) {
-      final months = (difference / 30).floor();
-      return months == 1 ? '1 month ago' : '$months months ago';
-    }
-    final years = (difference / 365).floor();
-    return years == 1 ? '1 year ago' : '$years years ago';
+    return date_utils.DateUtils.formatRelativeDate(date);
   }
 
   Future<void> _showListDetails(BuildContext context, ShoppingList list) async {

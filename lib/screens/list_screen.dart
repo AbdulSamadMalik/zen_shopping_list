@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/shopping_item.dart';
 import '../services/list_service.dart';
+import '../utils/date_utils.dart' as date_utils;
 import '../widgets/item_tile.dart';
 import '../widgets/total_bar.dart';
 import 'add_item_screen.dart';
@@ -66,8 +67,6 @@ class ListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final ThemeData theme = Theme.of(context);
-
     return Consumer<ListService>(
       builder: (context, listService, _) {
         final list = listService.currentList;
@@ -96,17 +95,16 @@ class ListScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          [
-                            if (DateUtils.dateOnly(
-                              list.createdAt,
-                            ).isAtSameMomentAs(
-                              DateUtils.dateOnly(DateTime.now()),
-                            ))
-                              "Today's List"
-                            else
-                              "Previous List",
-                            // list.name,
-                          ].join(),
+                          date_utils.DateUtils.isSameDay(
+                                list.createdAt,
+                                DateTime.now(),
+                              )
+                              ? "Today's List"
+                              : date_utils.DateUtils.isAfterToday(
+                                  list.createdAt,
+                                )
+                              ? "Future List"
+                              : "Past List",
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             // fontWeight: FontWeight.w500,

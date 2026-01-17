@@ -2,7 +2,33 @@ import 'package:intl/intl.dart';
 
 class DateUtils {
   static String formatListDate(DateTime date) {
-    return DateFormat('MMM d, y').format(date);
+    return DateFormat.yMMMd().format(date);
+  }
+
+  static String formatRelativeDate(DateTime date) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final aDate = DateTime(date.year, date.month, date.day);
+
+    final difference = aDate.difference(today).inDays;
+
+    if (difference == 0) {
+      return 'Today';
+    } else if (difference == -1) {
+      return 'Yesterday';
+    }
+    // else if (difference == 1) {
+    // return 'Tomorrow';
+    // } else if (difference > 1 && difference < 7) {
+    //   // Optional: "In 3 days"
+    //   return 'In $difference days';
+    // }
+    else if (difference < 1) {
+      return '${difference.abs()} days ago';
+    } else {
+      // Fallback to standard intl formatting
+      return DateFormat.yMMMd().format(date); // e.g., "Jan 24, 2025"
+    }
   }
 
   static String getTodayListName() {
@@ -15,5 +41,23 @@ class DateUtils {
 
   static String generateListId() {
     return DateTime.now().millisecondsSinceEpoch.toString();
+  }
+
+  static bool isAfterToday(DateTime date) {
+    final now = DateTime.now();
+    // Normalize to midnight to ignore time
+    final today = DateTime(now.year, now.month, now.day);
+    final comparisonDate = DateTime(date.year, date.month, date.day);
+
+    return comparisonDate.isAfter(today);
+  }
+
+  static bool isBeforeToday(DateTime date) {
+    final now = DateTime.now();
+    // Normalize to midnight to ignore time
+    final today = DateTime(now.year, now.month, now.day);
+    final comparisonDate = DateTime(date.year, date.month, date.day);
+
+    return comparisonDate.isBefore(today);
   }
 }
