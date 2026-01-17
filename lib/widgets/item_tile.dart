@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+
 import '../models/shopping_item.dart';
 
 class ItemTile extends StatelessWidget {
@@ -20,35 +22,79 @@ class ItemTile extends StatelessWidget {
     final theme = Theme.of(context);
     final isInCart = item.isInCart;
 
+    bool _isDark() {
+      return theme.brightness == Brightness.dark;
+    }
+
     return Dismissible(
       key: Key(item.id),
       direction: DismissDirection.endToStart,
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 16),
-        color: Colors.red,
-        child: const Icon(Icons.delete, color: Colors.white),
+        color: _isDark() ? Colors.red.shade900 : Colors.red.shade900,
+        child: Icon(PhosphorIcons.trash(), color: Colors.white),
       ),
       onDismissed: (_) => onDelete(),
       child: ListTile(
-        leading: Checkbox(value: isInCart, onChanged: (_) => onToggle()),
+        contentPadding: EdgeInsets.symmetric(horizontal: 16),
+        // contentPadding: .zero,
+        leading: SizedBox(
+          width: 40,
+          child: Checkbox(
+            // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            value: isInCart,
+            onChanged: (_) => onToggle(),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4),
+            ),
+            // shape: CircleBorder(eccentricity: ),
+          ),
+        ),
         title: Text(
           item.name,
           style: TextStyle(
             decoration: isInCart ? TextDecoration.lineThrough : null,
+            // decorationStyle: TextDecorationStyle.wavy,
+            decorationStyle: TextDecorationStyle.solid,
+            // decorationThickness: 5,
+            decorationThickness: 2,
+            decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
+              alpha: 0.4,
+            ),
+            // decorationColor: _isDark()
+            //     ? primaryColor[700]?.withValues(alpha: 0.6)
+            //     : primaryColor[300]?.withValues(alpha: 0.6),
             color: isInCart ? theme.disabledColor : null,
+            fontWeight: FontWeight.bold,
+            fontSize: 16,
           ),
         ),
         subtitle: Text(
-          '${item.quantity} ${item.unit}${item.price != null ? ' • \$${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
+          '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' • \$${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
           style: TextStyle(
             color: isInCart
                 ? theme.disabledColor
                 : theme.textTheme.bodySmall?.color,
+
+            decoration: isInCart ? TextDecoration.lineThrough : null,
+            decorationThickness: 2,
+            decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
+              alpha: 0.4,
+            ),
           ),
         ),
         trailing: IconButton(
-          icon: const Icon(Icons.edit, size: 20),
+          tooltip: 'Edit Item',
+          // icon: const Icon(Icons.edit, size: 20),
+          icon: Icon(
+            // PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
+            PhosphorIcons.caretDoubleRight(PhosphorIconsStyle.bold),
+            size: 24,
+            color: theme.colorScheme.onSurfaceVariant.withValues(
+              alpha: item.isInCart ? 0.5 : 0.8,
+            ),
+          ),
           onPressed: onEdit,
         ),
         onTap: onToggle,

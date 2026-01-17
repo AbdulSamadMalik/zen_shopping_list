@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 class TotalBar extends StatelessWidget {
   final double listTotal;
@@ -22,7 +23,10 @@ class TotalBar extends StatelessWidget {
     final textColor = theme.colorScheme.onPrimaryContainer;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 24,
+        vertical: 12,
+      ).copyWith(right: 28),
       decoration: BoxDecoration(
         // color: theme.colorScheme.surfaceContainerHighest,
         color: theme.colorScheme.primaryContainer,
@@ -31,8 +35,13 @@ class TotalBar extends StatelessWidget {
         // ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
+          Icon(
+            PhosphorIcons.shoppingCart(PhosphorIconsStyle.regular),
+            color: textColor,
+          ),
+          Spacer(),
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -58,6 +67,8 @@ class TotalBar extends StatelessWidget {
               ),
             ],
           ),
+
+          // SizedBox(width: 20),
         ],
       ),
     );

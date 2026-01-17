@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shopping_list_flutter/models/shopping_list.dart';
+import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import 'history_screen.dart';
 import 'list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final ShoppingList? currentShoppingList;
+
+  const HomeScreen({super.key, this.currentShoppingList});
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -21,31 +26,48 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,
         children: [
           const ListScreen(),
           HistoryScreen(onSwitchToCurrentList: () => switchToTab(0)),
+          Center(child: Text('Settings Page')),
         ],
       ),
       bottomNavigationBar: NavigationBar(
+        indicatorColor: theme.colorScheme.primaryContainer,
+        overlayColor: WidgetStatePropertyAll(
+          theme.colorScheme.primaryContainer,
+        ),
+        // labelTextStyle: ,
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) {
           setState(() {
             _currentIndex = index;
           });
         },
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.shopping_cart_outlined),
-            selectedIcon: Icon(Icons.shopping_cart),
-            label: 'Current List',
+            icon: SvgIcon(SvgIcons.home_outlined),
+            selectedIcon: SvgIcon(SvgIcons.home_filled),
+            // label: 'Today\'s List',
+            // label: 'Current List',
+            label: 'Home',
           ),
           NavigationDestination(
-            icon: Icon(Icons.history_outlined),
-            selectedIcon: Icon(Icons.history),
+            icon: Icon(PhosphorIcons.calendarDots(PhosphorIconsStyle.bold)),
+            selectedIcon: Icon(
+              PhosphorIcons.calendarDots(PhosphorIconsStyle.bold),
+            ),
             label: 'History',
+          ),
+          NavigationDestination(
+            icon: Icon(PhosphorIcons.gearFine(PhosphorIconsStyle.bold)),
+            selectedIcon: Icon(PhosphorIcons.gearFine(PhosphorIconsStyle.bold)),
+            label: 'Settings',
           ),
         ],
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/shopping_item.dart';
 import '../utils/constants.dart';
@@ -28,7 +29,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
     final item = widget.itemToEdit;
     _nameController = TextEditingController(text: item?.name ?? '');
     _quantityController = TextEditingController(
-      text: item?.quantity.toString() ?? '1',
+      text: item?.quantity.toInt().toString() ?? '1',
     );
     _priceController = TextEditingController(
       text: item?.price?.toString() ?? '',
@@ -66,7 +67,32 @@ class _AddItemScreenState extends State<AddItemScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(isEditing ? 'Edit Item' : 'Add Item'),
-        actions: [TextButton(onPressed: _submit, child: const Text('SAVE'))],
+        // actions: [TextButton(onPressed: _submit, child: const Text('SAVE'))],
+      ),
+      floatingActionButton: FloatingActionButton.extended(
+        extendedPadding: EdgeInsets.symmetric(
+          // vertical: 200,
+        ).copyWith(left: 20, right: 24),
+
+        // shape: RoundedRectangleBorder(
+        //   borderRadius: BorderRadius.circular(80),
+        // ),
+        // foregroundColor: theme.colorScheme.primary,
+        // backgroundColor: theme.colorScheme.onPrimary,
+        // elevation: 1,
+        elevation: 0,
+        // shape: RoundedSuperellipseBorder(
+        //   borderRadius: BorderRadius.circular(80),
+        // ),
+        icon: Icon(
+          isEditing
+              ? PhosphorIcons.floppyDisk(PhosphorIconsStyle.bold)
+              : PhosphorIcons.check(PhosphorIconsStyle.bold),
+          size: isEditing ? 22 : 24,
+        ),
+        // icon: Icon(PhosphorIcons.keyReturn(PhosphorIconsStyle.bold), size: 24),
+        label: Text(isEditing ? 'Save Changes' : 'Add New Item'),
+        onPressed: _submit,
       ),
       body: Form(
         key: _formKey,

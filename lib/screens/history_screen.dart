@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../models/shopping_list.dart';
@@ -101,12 +102,12 @@ class HistoryScreen extends StatelessWidget {
                       Navigator.of(context).pop();
                       onSwitchToCurrentList();
 
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('Switched to "${list.name}"'),
-                          behavior: SnackBarBehavior.floating,
-                        ),
-                      );
+                      // ScaffoldMessenger.of(context).showSnackBar(
+                      //   SnackBar(
+                      //     content: Text('Switched to "${list.name}"'),
+                      //     behavior: SnackBarBehavior.fixed,
+                      //   ),
+                      // );
                     }
                   },
                   icon: const Icon(Icons.open_in_new),
@@ -179,7 +180,9 @@ class HistoryScreen extends StatelessWidget {
                         ? Theme.of(context).colorScheme.primaryContainer
                         : Theme.of(context).colorScheme.surfaceContainerHighest,
                     child: Icon(
-                      isCurrentList ? Icons.shopping_bag : Icons.history,
+                      isCurrentList
+                          ? PhosphorIcons.shoppingBag()
+                          : PhosphorIcons.clockCounterClockwise(),
                       color: isCurrentList
                           ? Theme.of(context).colorScheme.onPrimaryContainer
                           : Theme.of(context).colorScheme.onSurfaceVariant,
@@ -197,31 +200,15 @@ class HistoryScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const SizedBox(height: 4),
-                      Text(_getRelativeDate(list.createdAt)),
-                      const SizedBox(height: 4),
                       Row(
                         children: [
-                          Icon(
-                            Icons.shopping_cart,
-                            size: 14,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
                           Text('${list.cartItemCount}/${list.itemCount} items'),
-                          const SizedBox(width: 16),
-                          Icon(
-                            Icons.attach_money,
-                            size: 14,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurfaceVariant,
-                          ),
-                          const SizedBox(width: 4),
+                          const SizedBox(width: 12),
                           Text('\$${list.cartTotal.toStringAsFixed(2)}'),
                         ],
                       ),
+                      const SizedBox(height: 4),
+                      Text(_getRelativeDate(list.createdAt)),
                     ],
                   ),
                   trailing: const Icon(Icons.chevron_right),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
 
 import '../models/shopping_item.dart';
@@ -82,16 +83,63 @@ class ListScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(
+            // actions: [SupportButton()],
+            // actionsPadding: EdgeInsets.only(right: 16),
+            toolbarHeight: kToolbarHeight + 16,
             title: GestureDetector(
               onTap: () => _renameList(context, list.name),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(
-                    child: Text(list.name, overflow: TextOverflow.ellipsis),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          [
+                            if (DateUtils.dateOnly(
+                              list.createdAt,
+                            ).isAtSameMomentAs(
+                              DateUtils.dateOnly(DateTime.now()),
+                            ))
+                              "Today's List"
+                            else
+                              "Previous List",
+                            // list.name,
+                          ].join(),
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            // fontWeight: FontWeight.w500,
+                            textBaseline: TextBaseline.ideographic,
+                            // decoration: TextDecoration.underline,
+                            // decorationStyle: TextDecorationStyle.dotted,
+                            // decorationThickness: 1.5,
+                            // decorationColor: theme.disabledColor,
+                            // fontSize: 18,
+                          ),
+                        ),
+                        SizedBox(height: 2),
+                        Row(
+                          children: [
+                            Text(list.name, style: TextStyle(fontSize: 14)),
+                            const SizedBox(width: 4),
+                            Icon(
+                              PhosphorIcons.pencilSimple(
+                                PhosphorIconsStyle.regular,
+                              ),
+                              size: 16,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                  const SizedBox(width: 4),
-                  const Icon(Icons.edit, size: 18),
+
+                  // const SizedBox(width: 12),
+                  // Icon(
+                  //   PhosphorIcons.textbox(PhosphorIconsStyle.bold),
+                  //   size: 24,
+                  // ),
                 ],
               ),
             ),
@@ -105,20 +153,25 @@ class ListScreen extends StatelessWidget {
                 itemCount: list.itemCount,
                 cartItemCount: list.cartItemCount,
               ),
-              Expanded(
+              Flexible(
+                fit: FlexFit.loose,
                 child: hasItems
-                    ? ListView.builder(
-                        itemCount: items.length,
-                        itemBuilder: (context, index) {
-                          final item = items[index];
-                          return ItemTile(
-                            item: item,
-                            onToggle: () =>
-                                listService.toggleItemInCart(item.id),
-                            onEdit: () => _editItem(context, item),
-                            onDelete: () => listService.deleteItem(item.id),
-                          );
-                        },
+                    ? Container(
+                        decoration: BoxDecoration(),
+                        child: ListView.builder(
+                          padding: EdgeInsets.only(top: 8),
+                          itemCount: items.length,
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            return ItemTile(
+                              item: item,
+                              onToggle: () =>
+                                  listService.toggleItemInCart(item.id),
+                              onEdit: () => _editItem(context, item),
+                              onDelete: () => listService.deleteItem(item.id),
+                            );
+                          },
+                        ),
                       )
                     : Center(
                         child: Column(
@@ -137,45 +190,40 @@ class ListScreen extends StatelessWidget {
                                     color: Theme.of(context).disabledColor,
                                   ),
                             ),
-                            const SizedBox(height: 8),
-                            Text(
-                              'Tap + to add your first item',
-                              style: Theme.of(context).textTheme.bodyMedium
-                                  ?.copyWith(
-                                    color: Theme.of(context).disabledColor,
-                                  ),
-                            ),
+                            // const SizedBox(height: 8),
+                            // Text(
+                            //   'Tap + to add your first item',
+                            //   style: Theme.of(context).textTheme.bodyMedium
+                            //       ?.copyWith(
+                            //         color: Theme.of(context).disabledColor,
+                            //       ),
+                            // ),
                           ],
                         ),
                       ),
               ),
             ],
           ),
-          floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerFloat,
-          floatingActionButton: Padding(
-            // padding: const EdgeInsets.only(bottom: 64),
-            // padding: .zero,
-            padding: const EdgeInsets.only(bottom: 12, right: 0),
-            child: FloatingActionButton.extended(
-              extendedPadding: EdgeInsets.symmetric(
-                // vertical: 200,
-              ).copyWith(left: 20, right: 24),
+          // floatingActionButtonLocation:
+          //     FloatingActionButtonLocation.centerFloat,
+          floatingActionButton: FloatingActionButton.extended(
+            extendedPadding: EdgeInsets.symmetric(
+              // vertical: 200,
+            ).copyWith(left: 20, right: 24),
 
-              // shape: RoundedRectangleBorder(
-              //   borderRadius: BorderRadius.circular(80),
-              // ),
-              // foregroundColor: theme.colorScheme.primary,
-              // backgroundColor: theme.colorScheme.onPrimary,
-              // elevation: 1,
-              elevation: 0,
-              // shape: RoundedSuperellipseBorder(
-              //   borderRadius: BorderRadius.circular(80),
-              // ),
-              icon: const Icon(Icons.add, size: 28),
-              label: Text('Add New Item'),
-              onPressed: () => _addItem(context),
-            ),
+            // shape: RoundedRectangleBorder(
+            //   borderRadius: BorderRadius.circular(80),
+            // ),
+            // foregroundColor: theme.colorScheme.primary,
+            // backgroundColor: theme.colorScheme.onPrimary,
+            // elevation: 1,
+            elevation: 0,
+            // shape: RoundedSuperellipseBorder(
+            //   borderRadius: BorderRadius.circular(80),
+            // ),
+            icon: Icon(PhosphorIcons.plus(PhosphorIconsStyle.bold), size: 24),
+            label: Text('Add New Item'),
+            onPressed: () => _addItem(context),
           ),
         );
       },
