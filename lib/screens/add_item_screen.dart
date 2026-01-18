@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 
 import '../models/shopping_item.dart';
@@ -64,42 +65,22 @@ class _AddItemScreenState extends State<AddItemScreen> {
   Widget build(BuildContext context) {
     final isEditing = widget.itemToEdit != null;
 
+    var mq = MediaQuery.of(context);
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+
       appBar: AppBar(
         title: Text(isEditing ? 'Edit Item' : 'Add Item'),
         // actions: [TextButton(onPressed: _submit, child: const Text('SAVE'))],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        extendedPadding: EdgeInsets.symmetric(
-          // vertical: 200,
-        ).copyWith(left: 20, right: 24),
-
-        // shape: RoundedRectangleBorder(
-        //   borderRadius: BorderRadius.circular(80),
-        // ),
-        // foregroundColor: theme.colorScheme.primary,
-        // backgroundColor: theme.colorScheme.onPrimary,
-        // elevation: 1,
-        elevation: 0,
-        // shape: RoundedSuperellipseBorder(
-        //   borderRadius: BorderRadius.circular(80),
-        // ),
-        icon: Icon(
-          isEditing
-              ? PhosphorIcons.floppyDisk(PhosphorIconsStyle.bold)
-              : PhosphorIcons.check(PhosphorIconsStyle.bold),
-          size: isEditing ? 22 : 24,
-        ),
-        // icon: Icon(PhosphorIcons.keyReturn(PhosphorIconsStyle.bold), size: 24),
-        label: Text(isEditing ? 'Save Changes' : 'Add New Item'),
-        onPressed: _submit,
-      ),
+      // floatingActionButton: ,
       body: Form(
         key: _formKey,
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             TextFormField(
+              autovalidateMode: AutovalidateMode.onUserInteraction,
               controller: _nameController,
               autofocus: true,
               textCapitalization: TextCapitalization.words,
@@ -108,8 +89,10 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 border: OutlineInputBorder(),
               ),
               validator: (value) {
-                if (value == null || value.trim().isEmpty) {
+                if (value == null || value.isEmpty) {
                   return 'Please enter an item name';
+                } else if (value.trim().isEmpty) {
+                  return 'Please enter a valid name';
                 }
                 return null;
               },
@@ -138,20 +121,45 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 const SizedBox(width: 12),
                 Expanded(
                   flex: 3,
-                  child: DropdownButtonFormField<String>(
-                    initialValue: _selectedUnit,
-                    decoration: const InputDecoration(
-                      labelText: 'Unit',
-                      border: OutlineInputBorder(),
+                  child: ExcludeFocus(
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        return DropdownMenuFormField<String>(
+                          width: constraints.maxWidth,
+                          // initialValue: _selectedUnit,
+                          // decoration: const InputDecoration(
+                          //   labelText: 'Unit',
+                          //   border: OutlineInputBorder(),
+                          // ),
+                          // items: AppConstants.defaultUnits.map((unit) {
+                          //   return DropdownMenuItem(value: unit, child: Text(unit));
+                          // }).toList(),
+                          // onChanged: (value) {
+                          //   if (value != null) {
+                          //     setState(() => _selectedUnit = value);
+                          //   }
+                          // },
+                          requestFocusOnTap: false,
+                          label: const Text('Unit'),
+                          inputDecorationTheme: const InputDecorationTheme(
+                            floatingLabelBehavior: FloatingLabelBehavior.auto,
+                          ),
+                          onSelected: (value) {
+                            if (value != null) {
+                              setState(() => _selectedUnit = value);
+                            }
+                          },
+                          initialSelection: _selectedUnit,
+                          dropdownMenuEntries: AppConstants.defaultUnits.map((
+                            unit,
+                          ) {
+                            return DropdownMenuEntry(value: unit, label: unit);
+                          }).toList(),
+                          menuHeight:
+                              (mq.size.height - mq.viewInsets.bottom) * 0.5,
+                        );
+                      },
                     ),
-                    items: AppConstants.defaultUnits.map((unit) {
-                      return DropdownMenuItem(value: unit, child: Text(unit));
-                    }).toList(),
-                    onChanged: (value) {
-                      if (value != null) {
-                        setState(() => _selectedUnit = value);
-                      }
-                    },
                   ),
                 ),
               ],
@@ -173,6 +181,64 @@ class _AddItemScreenState extends State<AddItemScreen> {
               textInputAction: TextInputAction.done,
               onFieldSubmitted: (_) => _submit(),
             ),
+
+            const SizedBox(height: 24),
+            // FilledButton.tonalIcon(
+            FloatingActionButton.extended(
+              // heroTag: 'add_item',
+              // extendedPadding: EdgeInsets.symmetric(
+              //   // vertical: 200,
+              // ).copyWith(left: 20, right: 24),
+
+              // shape: RoundedRectangleBorder(
+              //   borderRadius: BorderRadius.circular(80),
+              // ),
+              // foregroundColor: theme.colorScheme.primary,
+              // backgroundColor: theme.colorScheme.onPrimary,
+              // elevation: 1,
+              // elevation: 0,
+              // shape: RoundedSuperellipseBorder(
+              //   borderRadius: BorderRadius.circular(80),
+              // ),
+              icon: Padding(
+                padding: const EdgeInsets.only(bottom: 4.0),
+                child: Icon(
+                  isEditing
+                      ? PhosphorIcons.floppyDisk(PhosphorIconsStyle.bold)
+                      : PhosphorIcons.tote(PhosphorIconsStyle.bold),
+                  size: isEditing ? 22 : 22,
+                ),
+              ),
+              extendedIconLabelSpacing: 12,
+              // extendedTextStyle: TextStyle(
+              //   fontSize: 18,
+              //   letterSpacing: 1,
+              //   height: 1,
+              // ),
+              // icon: Icon(PhosphorIcons.keyReturn(PhosphorIconsStyle.bold), size: 24),
+              label: Text(
+                // 'Add To Cart'.toUpperCase(),
+                (isEditing ? 'Save Changes' : 'Add To Cart').toUpperCase(),
+                style: GoogleFonts.inter(
+                  fontSize: 18,
+                  // height: 1,
+                  fontWeight: FontWeight.w600,
+                  letterSpacing: 1,
+                ),
+              ),
+              onPressed: _submit,
+              // style: FilledButton.styleFrom(
+              //   // alignment: Alignment.bottomCenter,
+              //   padding: EdgeInsets.symmetric(vertical: 12),
+              //   // fixedSize: const Size.fromHeight(0),
+              //   minimumSize: const Size.fromHeight(0),
+              //   tapTargetSize: MaterialTapTargetSize.padded,
+              // ),
+            ),
+
+            // add keyboard height at bottom in landscape mode
+            if (MediaQuery.of(context).orientation == Orientation.landscape)
+              SizedBox(height: MediaQuery.of(context).viewInsets.bottom),
           ],
         ),
       ),

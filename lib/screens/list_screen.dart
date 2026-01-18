@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
 import '../services/list_service.dart';
@@ -9,9 +10,14 @@ import '../widgets/item_tile.dart';
 import '../widgets/total_bar.dart';
 import 'add_item_screen.dart';
 
-class ListScreen extends StatelessWidget {
+class ListScreen extends StatefulWidget {
   const ListScreen({super.key});
 
+  @override
+  State<ListScreen> createState() => _ListScreenState();
+}
+
+class _ListScreenState extends State<ListScreen> {
   Future<void> _addItem(BuildContext context) async {
     final result = await Navigator.of(context).push<ShoppingItem>(
       MaterialPageRoute(builder: (context) => const AddItemScreen()),
@@ -38,6 +44,7 @@ class ListScreen extends StatelessWidget {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
+        contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
         title: const Text('Rename List'),
         content: TextField(
           controller: controller,
@@ -81,6 +88,7 @@ class ListScreen extends StatelessWidget {
         final hasItems = items.isNotEmpty;
 
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           appBar: AppBar(
             // actions: [SupportButton()],
             // actionsPadding: EdgeInsets.only(right: 16),
@@ -121,12 +129,13 @@ class ListScreen extends StatelessWidget {
                           children: [
                             Text(list.name, style: TextStyle(fontSize: 14)),
                             const SizedBox(width: 4),
-                            Icon(
-                              PhosphorIcons.pencilSimple(
-                                PhosphorIconsStyle.regular,
-                              ),
-                              size: 16,
-                            ),
+                            // Icon(
+                            //   PhosphorIcons.pencilSimple(
+                            //     PhosphorIconsStyle.regular,
+                            //   ),
+                            //   size: 16,
+                            // ),
+                            SvgIcon(SvgIcons.edit_outlined, size: 16),
                           ],
                         ),
                       ],
@@ -143,6 +152,7 @@ class ListScreen extends StatelessWidget {
             ),
           ),
           body: Column(
+            mainAxisSize: MainAxisSize.max,
             children: [
               // if (hasItems)
               TotalBar(
@@ -151,8 +161,8 @@ class ListScreen extends StatelessWidget {
                 itemCount: list.itemCount,
                 cartItemCount: list.cartItemCount,
               ),
-              Flexible(
-                fit: FlexFit.loose,
+              Expanded(
+                // fit: FlexFit.loose,
                 child: hasItems
                     ? Container(
                         decoration: BoxDecoration(),
@@ -205,6 +215,7 @@ class ListScreen extends StatelessWidget {
           // floatingActionButtonLocation:
           //     FloatingActionButtonLocation.centerFloat,
           floatingActionButton: FloatingActionButton.extended(
+            // heroTag: "list_screen_fab",
             extendedPadding: EdgeInsets.symmetric(
               // vertical: 200,
             ).copyWith(left: 20, right: 24),
@@ -221,7 +232,9 @@ class ListScreen extends StatelessWidget {
             // ),
             icon: Icon(PhosphorIcons.plus(PhosphorIconsStyle.bold), size: 24),
             label: Text('Add New Item'),
-            onPressed: () => _addItem(context),
+            onPressed: () {
+              _addItem(context);
+            },
           ),
         );
       },

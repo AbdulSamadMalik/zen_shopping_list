@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
 
@@ -58,9 +59,9 @@ class ItemTile extends StatelessWidget {
             // decorationStyle: TextDecorationStyle.wavy,
             decorationStyle: TextDecorationStyle.solid,
             // decorationThickness: 5,
-            decorationThickness: 2,
+            decorationThickness: 1.5,
             decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
-              alpha: 0.4,
+              alpha: 0.7,
             ),
             // decorationColor: _isDark()
             //     ? primaryColor[700]?.withValues(alpha: 0.6)
@@ -73,24 +74,32 @@ class ItemTile extends StatelessWidget {
         subtitle: Text(
           '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' • \$${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
           style: TextStyle(
+            // fontWeight: FontWeight.w600,
             color: isInCart
                 ? theme.disabledColor
                 : theme.textTheme.bodySmall?.color,
 
             decoration: isInCart ? TextDecoration.lineThrough : null,
-            decorationThickness: 2,
+            decorationThickness: 1,
             decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
-              alpha: 0.4,
+              alpha: 0.8,
             ),
           ),
         ),
         trailing: IconButton(
           tooltip: 'Edit Item',
           // icon: const Icon(Icons.edit, size: 20),
-          icon: Icon(
-            // PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
-            PhosphorIcons.caretDoubleRight(PhosphorIconsStyle.bold),
-            size: 24,
+          // icon: Icon(
+          //   // PhosphorIcons.pencilSimple(PhosphorIconsStyle.regular),
+          //   // PhosphorIcons.caretDoubleRight(PhosphorIconsStyle.bold),
+          //   PhosphorIcons.pencilSimple(PhosphorIconsStyle.light),
+          //   size: 24,
+          //   color: theme.colorScheme.onSurfaceVariant.withValues(
+          //     alpha: item.isInCart ? 0.5 : 0.8,
+          //   ),
+          // ),
+          icon: SvgIcon(
+            SvgIcons.edit_outlined,
             color: theme.colorScheme.onSurfaceVariant.withValues(
               alpha: item.isInCart ? 0.5 : 0.8,
             ),
