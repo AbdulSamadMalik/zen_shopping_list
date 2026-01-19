@@ -185,19 +185,19 @@ class _ListScreenState extends State<ListScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Icon(
-                              Icons.shopping_cart_outlined,
-                              size: 64,
-                              color: Theme.of(context).disabledColor,
-                            ),
-                            const SizedBox(height: 16),
-                            Text(
-                              'No items yet',
-                              style: Theme.of(context).textTheme.titleMedium
-                                  ?.copyWith(
-                                    color: Theme.of(context).disabledColor,
-                                  ),
-                            ),
+                            // Icon(
+                            //   Icons.shopping_cart_outlined,
+                            //   size: 64,
+                            //   color: Theme.of(context).disabledColor,
+                            // ),
+                            // const SizedBox(height: 16),
+                            // Text(
+                            //   'No items yet',
+                            //   style: Theme.of(context).textTheme.titleMedium
+                            //       ?.copyWith(
+                            //         color: Theme.of(context).disabledColor,
+                            //       ),
+                            // ),
                             // const SizedBox(height: 8),
                             // Text(
                             //   'Tap + to add your first item',

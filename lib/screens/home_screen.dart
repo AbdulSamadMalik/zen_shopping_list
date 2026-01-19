@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shopping_list_flutter/models/shopping_list.dart';
-import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import 'history_screen.dart';
 import 'list_screen.dart';
@@ -51,17 +50,19 @@ class _HomeScreenState extends State<HomeScreen> {
         },
         destinations: [
           NavigationDestination(
-            icon: SvgIcon(SvgIcons.home_outlined),
-            selectedIcon: SvgIcon(SvgIcons.home_filled),
+            // icon: SvgIcon(SvgIcons.home_outlined),
+            // selectedIcon: SvgIcon(SvgIcons.home_filled),
+            icon: Icon(PhosphorIcons.listNumbers(PhosphorIconsStyle.bold)),
+            selectedIcon: Icon(
+              PhosphorIcons.listNumbers(PhosphorIconsStyle.bold),
+            ),
             // label: 'Today\'s List',
             // label: 'Current List',
-            label: 'Home',
+            label: 'Items List',
           ),
           NavigationDestination(
-            icon: Icon(PhosphorIcons.calendarDots(PhosphorIconsStyle.bold)),
-            selectedIcon: Icon(
-              PhosphorIcons.calendarDots(PhosphorIconsStyle.bold),
-            ),
+            icon: Icon(PhosphorIcons.calendar(PhosphorIconsStyle.bold)),
+            selectedIcon: Icon(PhosphorIcons.calendar(PhosphorIconsStyle.bold)),
             label: 'History',
           ),
           NavigationDestination(

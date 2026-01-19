@@ -196,7 +196,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               // foregroundColor: theme.colorScheme.primary,
               // backgroundColor: theme.colorScheme.onPrimary,
               // elevation: 1,
-              // elevation: 0,
+              elevation: 0,
               // shape: RoundedSuperellipseBorder(
               //   borderRadius: BorderRadius.circular(80),
               // ),

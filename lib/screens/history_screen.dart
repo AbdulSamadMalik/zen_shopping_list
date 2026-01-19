@@ -41,7 +41,11 @@ class HistoryScreen extends StatelessWidget {
                 ),
                 if (isCurrentList)
                   Chip(
-                    label: const Text('Current'),
+                    side: BorderSide.none,
+                    label: const Text(
+                      'Selected',
+                      style: TextStyle(fontWeight: FontWeight.w500),
+                    ),
                     backgroundColor: Theme.of(
                       context,
                     ).colorScheme.primaryContainer,
