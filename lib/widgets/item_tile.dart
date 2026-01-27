@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shopping_list_flutter/services/currency_service.dart';
 import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
@@ -71,20 +72,27 @@ class ItemTile extends StatelessWidget {
             fontSize: 16,
           ),
         ),
-        subtitle: Text(
-          '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' • \$${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
-          style: TextStyle(
-            // fontWeight: FontWeight.w600,
-            color: isInCart
-                ? theme.disabledColor
-                : theme.textTheme.bodySmall?.color,
+        subtitle: StreamBuilder(
+          stream: currencyService.currencyStream,
+          builder: (context, asyncSnapshot) {
+            final cUI = getCurrencyUIData(asyncSnapshot);
 
-            decoration: isInCart ? TextDecoration.lineThrough : null,
-            decorationThickness: 1,
-            decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
-              alpha: 0.8,
-            ),
-          ),
+            return Text(
+              '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' • ${cUI.currencySymbol}${cUI.currencySpace}${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
+              style: TextStyle(
+                // fontWeight: FontWeight.w600,
+                color: isInCart
+                    ? theme.disabledColor
+                    : theme.textTheme.bodySmall?.color,
+
+                decoration: isInCart ? TextDecoration.lineThrough : null,
+                decorationThickness: 1,
+                decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.8,
+                ),
+              ),
+            );
+          },
         ),
         trailing: IconButton(
           tooltip: 'Edit Item',

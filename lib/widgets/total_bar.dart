@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shopping_list_flutter/services/currency_service.dart';
 
 class TotalBar extends StatelessWidget {
   final double listTotal;
@@ -22,55 +23,62 @@ class TotalBar extends StatelessWidget {
 
     final textColor = theme.colorScheme.onPrimaryContainer;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 24,
-        vertical: 12,
-      ).copyWith(right: 28),
-      decoration: BoxDecoration(
-        // color: theme.colorScheme.surfaceContainerHighest,
-        color: theme.colorScheme.primaryContainer,
-        // border: Border.symmetric(
-        //   horizontal: BorderSide(color: theme.dividerColor),
-        // ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Icon(
-            PhosphorIcons.shoppingCart(PhosphorIconsStyle.regular),
-            color: textColor,
+    return StreamBuilder(
+      stream: currencyService.currencyStream,
+      builder: (context, asyncSnapshot) {
+        final cUI = getCurrencyUIData(asyncSnapshot);
+
+        return Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 24,
+            vertical: 12,
+          ).copyWith(right: 28),
+          decoration: BoxDecoration(
+            // color: theme.colorScheme.surfaceContainerHighest,
+            color: theme.colorScheme.primaryContainer,
+            // border: Border.symmetric(
+            //   horizontal: BorderSide(color: theme.dividerColor),
+            // ),
           ),
-          Spacer(),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Text(
-                hasNoItems
-                    ? "Cart Empty"
-                    : 'Cart: $cartItemCount/$itemCount items',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: textColor.withValues(alpha: 0.8),
-                  fontWeight: FontWeight.w600,
-                ),
+              Icon(
+                PhosphorIcons.shoppingCart(PhosphorIconsStyle.regular),
+                color: textColor,
               ),
-              SizedBox(height: 2),
-              Text(
-                hasNoItems
-                    ? "No Items"
-                    : '\$${cartTotal.toStringAsFixed(2)} / \$${listTotal.toStringAsFixed(2)}',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
-                  color: textColor,
-                ),
+              Spacer(),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    hasNoItems
+                        ? "Cart Empty"
+                        : 'Cart: $cartItemCount/$itemCount items',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: textColor.withValues(alpha: 0.8),
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  SizedBox(height: 2),
+                  Text(
+                    hasNoItems
+                        ? "No Items"
+                        : '${cUI.currencySymbol}${cUI.currencySpace}${cartTotal.toStringAsFixed(2)} / ${cUI.currencySymbol}${cUI.currencySpace}${listTotal.toStringAsFixed(2)}',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: textColor,
+                    ),
+                  ),
+                ],
               ),
+
+              // SizedBox(width: 20),
             ],
           ),
-
-          // SizedBox(width: 20),
-        ],
-      ),
+        );
+      },
     );
   }
 }

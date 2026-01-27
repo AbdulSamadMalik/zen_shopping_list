@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:shopping_list_flutter/services/currency_service.dart';
 
 import '../models/shopping_item.dart';
 import '../utils/constants.dart';
@@ -165,21 +166,30 @@ class _AddItemScreenState extends State<AddItemScreen> {
               ],
             ),
             const SizedBox(height: 16),
-            TextFormField(
-              controller: _priceController,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              decoration: const InputDecoration(
-                labelText: 'Price (per unit)',
-                border: OutlineInputBorder(),
-                prefixText: '\$ ',
-              ),
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
-              ],
-              textInputAction: TextInputAction.done,
-              onFieldSubmitted: (_) => _submit(),
+            StreamBuilder(
+              stream: currencyService.currencyStream,
+              builder: (context, asyncSnapshot) {
+                final cUI = getCurrencyUIData(asyncSnapshot);
+
+                return TextFormField(
+                  controller: _priceController,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: 'Price (per unit)',
+                    border: const OutlineInputBorder(),
+                    prefixText: '${cUI.currencySymbol} ',
+                  ),
+                  inputFormatters: [
+                    FilteringTextInputFormatter.allow(
+                      RegExp(r'^\d*\.?\d{0,2}'),
+                    ),
+                  ],
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _submit(),
+                );
+              },
             ),
 
             const SizedBox(height: 24),

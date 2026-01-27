@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:shopping_list_flutter/models/shopping_list.dart';
+import 'package:shopping_list_flutter/screens/settings_screen.dart';
 
 import 'history_screen.dart';
 import 'list_screen.dart';
@@ -33,7 +34,8 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           const ListScreen(),
           HistoryScreen(onSwitchToCurrentList: () => switchToTab(0)),
-          Center(child: Text('Settings Page')),
+          // Center(child: Text('Settings Page')),
+          SettingsScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(

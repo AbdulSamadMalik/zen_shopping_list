@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:shopping_list_flutter/services/currency_service.dart';
 
 import '../models/shopping_list.dart';
 import '../services/list_service.dart';
@@ -27,80 +28,91 @@ class HistoryScreen extends StatelessWidget {
       context: context,
       builder: (context) => Container(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+        child: StreamBuilder(
+          stream: currencyService.currencyStream,
+          builder: (context, asyncSnapshot) {
+            final cUI = getCurrencyUIData(asyncSnapshot);
+
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Expanded(
-                  child: Text(
-                    list.name,
-                    style: Theme.of(context).textTheme.headlineSmall,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        list.name,
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                    ),
+                    if (isCurrentList)
+                      Chip(
+                        side: BorderSide.none,
+                        label: const Text(
+                          'Selected',
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
+                        backgroundColor: Theme.of(
+                          context,
+                        ).colorScheme.primaryContainer,
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  _formatDate(list.createdAt),
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
-                if (isCurrentList)
-                  Chip(
-                    side: BorderSide.none,
-                    label: const Text(
-                      'Selected',
-                      style: TextStyle(fontWeight: FontWeight.w500),
+                const SizedBox(height: 24),
+                _InfoRow(
+                  icon: Icons.shopping_cart,
+                  label: 'Items',
+                  value: '${list.cartItemCount}/${list.itemCount}',
+                ),
+                const SizedBox(height: 12),
+
+                _InfoRow(
+                  icon: Icons.attach_money,
+                  label: 'Total',
+                  value:
+                      '${cUI.currencySymbol}${cUI.currencySpace}${list.totalPrice.toStringAsFixed(2)}',
+                ),
+                const SizedBox(height: 12),
+                _InfoRow(
+                  icon: Icons.check_circle,
+                  label: 'Cart Total',
+                  value:
+                      '${cUI.currencySymbol}${cUI.currencySpace}${list.cartTotal.toStringAsFixed(2)}',
+                ),
+
+                const SizedBox(height: 24),
+                if (!isCurrentList)
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton.icon(
+                      onPressed: () async {
+                        await listService.switchToList(list.id);
+                        if (context.mounted) {
+                          Navigator.of(context).pop();
+                          onSwitchToCurrentList();
+
+                          // ScaffoldMessenger.of(context).showSnackBar(
+                          //   SnackBar(
+                          //     content: Text('Switched to "${list.name}"'),
+                          //     behavior: SnackBarBehavior.fixed,
+                          //   ),
+                          // );
+                        }
+                      },
+                      icon: const Icon(Icons.open_in_new),
+                      label: const Text('Open This List'),
                     ),
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primaryContainer,
                   ),
               ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              _formatDate(list.createdAt),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 24),
-            _InfoRow(
-              icon: Icons.shopping_cart,
-              label: 'Items',
-              value: '${list.cartItemCount}/${list.itemCount}',
-            ),
-            const SizedBox(height: 12),
-            _InfoRow(
-              icon: Icons.attach_money,
-              label: 'Total',
-              value: '\$${list.totalPrice.toStringAsFixed(2)}',
-            ),
-            const SizedBox(height: 12),
-            _InfoRow(
-              icon: Icons.check_circle,
-              label: 'Cart Total',
-              value: '\$${list.cartTotal.toStringAsFixed(2)}',
-            ),
-            const SizedBox(height: 24),
-            if (!isCurrentList)
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.icon(
-                  onPressed: () async {
-                    await listService.switchToList(list.id);
-                    if (context.mounted) {
-                      Navigator.of(context).pop();
-                      onSwitchToCurrentList();
-
-                      // ScaffoldMessenger.of(context).showSnackBar(
-                      //   SnackBar(
-                      //     content: Text('Switched to "${list.name}"'),
-                      //     behavior: SnackBarBehavior.fixed,
-                      //   ),
-                      // );
-                    }
-                  },
-                  icon: const Icon(Icons.open_in_new),
-                  label: const Text('Open This List'),
-                ),
-              ),
-          ],
+            );
+          },
         ),
       ),
     );
@@ -163,14 +175,14 @@ class HistoryScreen extends StatelessWidget {
                   ),
                   leading: CircleAvatar(
                     backgroundColor: isCurrentList
-                        ? Theme.of(context).colorScheme.primaryContainer
+                        ? Theme.of(context).colorScheme.primary
                         : Theme.of(context).colorScheme.surfaceContainerHighest,
                     child: Icon(
                       isCurrentList
                           ? PhosphorIcons.shoppingBag()
                           : PhosphorIcons.clockCounterClockwise(),
                       color: isCurrentList
-                          ? Theme.of(context).colorScheme.onPrimaryContainer
+                          ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
@@ -190,7 +202,15 @@ class HistoryScreen extends StatelessWidget {
                         children: [
                           Text('${list.cartItemCount}/${list.itemCount} items'),
                           const SizedBox(width: 12),
-                          Text('\$${list.cartTotal.toStringAsFixed(2)}'),
+                          StreamBuilder(
+                            stream: currencyService.currencyStream,
+                            builder: (context, asyncSnapshot) {
+                              final cUI = getCurrencyUIData(asyncSnapshot);
+                              return Text(
+                                '${cUI.currencySymbol}${cUI.currencySpace}${list.cartTotal.toStringAsFixed(2)}',
+                              );
+                            },
+                          ),
                         ],
                       ),
                       const SizedBox(height: 4),
@@ -224,10 +244,15 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(width: 12),
+        // Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+        // const SizedBox(width: 12),
         Expanded(
-          child: Text(label, style: Theme.of(context).textTheme.bodyLarge),
+          child: Text(
+            label,
+            style: Theme.of(
+              context,
+            ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),
+          ),
         ),
         Text(
           value,
