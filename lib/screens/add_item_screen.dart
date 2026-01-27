@@ -65,11 +65,11 @@ class _AddItemScreenState extends State<AddItemScreen> {
   @override
   Widget build(BuildContext context) {
     final isEditing = widget.itemToEdit != null;
+    final mq = MediaQuery.of(context);
+    final hPadding = (mq.size.width * 0.088).round().toDouble();
 
-    var mq = MediaQuery.of(context);
     return Scaffold(
       resizeToAvoidBottomInset: false,
-
       appBar: AppBar(
         title: Text(isEditing ? 'Edit Item' : 'Add Item'),
         // actions: [TextButton(onPressed: _submit, child: const Text('SAVE'))],
@@ -78,7 +78,10 @@ class _AddItemScreenState extends State<AddItemScreen> {
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.symmetric(
+            horizontal: hPadding,
+            vertical: hPadding / 1.8,
+          ),
           children: [
             TextFormField(
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -99,7 +102,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               },
               textInputAction: TextInputAction.next,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 28),
             Row(
               children: [
                 Expanded(
@@ -119,7 +122,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                     textInputAction: TextInputAction.next,
                   ),
                 ),
-                const SizedBox(width: 12),
+                const SizedBox(width: 20),
                 Expanded(
                   flex: 3,
                   child: ExcludeFocus(
@@ -165,7 +168,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 28),
             StreamBuilder(
               stream: currencyService.currencyStream,
               builder: (context, asyncSnapshot) {
@@ -192,7 +195,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               },
             ),
 
-            const SizedBox(height: 24),
+            const SizedBox(height: 36),
             // FilledButton.tonalIcon(
             FloatingActionButton.extended(
               // heroTag: 'add_item',
@@ -215,11 +218,11 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 child: Icon(
                   isEditing
                       ? PhosphorIcons.floppyDisk(PhosphorIconsStyle.bold)
-                      : PhosphorIcons.tote(PhosphorIconsStyle.bold),
+                      : PhosphorIcons.plus(PhosphorIconsStyle.bold),
                   size: isEditing ? 22 : 22,
                 ),
               ),
-              extendedIconLabelSpacing: 12,
+              extendedIconLabelSpacing: 16,
               // extendedTextStyle: TextStyle(
               //   fontSize: 18,
               //   letterSpacing: 1,
@@ -233,7 +236,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                   fontSize: 18,
                   // height: 1,
                   fontWeight: FontWeight.w600,
-                  letterSpacing: 1,
+                  // letterSpacing: 1,
                 ),
               ),
               onPressed: _submit,
