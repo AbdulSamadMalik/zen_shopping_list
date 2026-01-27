@@ -39,7 +39,10 @@ class ItemTile extends StatelessWidget {
       ),
       onDismissed: (_) => onDelete(),
       child: ListTile(
+        // dense: true,
+        // visualDensity: VisualDensity.compact,
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
+        minTileHeight: 66, // default is 72,
         // contentPadding: .zero,
         leading: SizedBox(
           width: 40,
@@ -73,7 +76,7 @@ class ItemTile extends StatelessWidget {
             //     : primaryColor[300]?.withValues(alpha: 0.6),
             color: isInCart ? theme.disabledColor : null,
             fontWeight: FontWeight.bold,
-            fontSize: 16,
+            fontSize: 15.3,
           ),
         ),
         subtitle: StreamBuilder(
@@ -88,6 +91,7 @@ class ItemTile extends StatelessWidget {
                 color: isInCart
                     ? theme.disabledColor
                     : theme.textTheme.bodySmall?.color,
+                fontSize: 14.8,
 
                 // decoration: isInCart ? TextDecoration.lineThrough : null,
                 // decorationThickness: 1,
