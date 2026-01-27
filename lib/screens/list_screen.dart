@@ -167,7 +167,7 @@ class _ListScreenState extends State<ListScreen> {
                     ? Container(
                         decoration: BoxDecoration(),
                         child: ListView.builder(
-                          padding: EdgeInsets.only(top: 8),
+                          padding: EdgeInsets.only(top: 0),
                           itemCount: items.length,
                           itemBuilder: (context, index) {
                             final item = items[index];

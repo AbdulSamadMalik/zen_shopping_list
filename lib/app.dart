@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:shopping_list_flutter/theme.dart';
 
 import 'screens/home_screen.dart';
 import 'services/list_service.dart';
@@ -11,11 +10,7 @@ class ShoppingListApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final textTheme = GoogleFonts.manropeTextTheme();
-    // final fontFamily = GoogleFonts.manrope().fontFamily;
     final defaultFontFamily = GoogleFonts.inter().fontFamily;
-    // final defaultFontFamily = GoogleFonts.sacramento().fontFamily;
-    // Typography.englishLike2021;
 
     final fabTheme = FloatingActionButtonThemeData(
       extendedTextStyle: TextStyle(
@@ -27,8 +22,6 @@ class ShoppingListApp extends StatelessWidget {
     );
 
     final navTheme = NavigationBarThemeData(
-      // indicatorColor: Colors.green,
-      // height: 90,
       labelTextStyle: WidgetStateProperty.all<TextStyle>(
         TextStyle(
           fontSize: 12,
@@ -39,54 +32,54 @@ class ShoppingListApp extends StatelessWidget {
       ),
     );
 
-    InputDecorationTheme inputTheme(Brightness brightness) {
-      bool isDark = brightness == Brightness.dark;
-
+    InputDecorationTheme inputTheme(ColorScheme colorScheme) {
       return InputDecorationTheme(
-        // border: OutlineInputBorder(borderRadius: BorderRadius.circular(20)),
-        // filled: true,
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-          borderSide: BorderSide(
-            width: 1.5,
-            color: isDark ? primaryColor.shade300 : primaryColor.shade900,
-          ),
+          borderSide: BorderSide(width: 1.5, color: colorScheme.primary),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(
             width: 1,
-            color: isDark ? Colors.grey.shade600 : Colors.grey,
+            color: colorScheme.onSurface.withValues(alpha: 0.5),
           ),
         ),
       );
     }
 
+    const seedColor = Colors.deepPurple;
+
+    final lightColorScheme = ColorScheme.fromSeed(
+      seedColor: seedColor,
+      brightness: Brightness.light,
+    );
+
+    final darkColorScheme = ColorScheme.fromSeed(
+      seedColor: seedColor,
+      brightness: Brightness.dark,
+    );
+
     return MaterialApp(
       title: 'Zen Shopping List',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryColor,
-          brightness: Brightness.light,
-        ),
+        colorScheme: lightColorScheme,
         useMaterial3: true,
         floatingActionButtonTheme: fabTheme,
         fontFamily: defaultFontFamily,
         navigationBarTheme: navTheme,
-        inputDecorationTheme: inputTheme(Brightness.light),
-        // scaffoldBackgroundColor: primaryColor.shade300.withValues(alpha: 0.1),
+        inputDecorationTheme: inputTheme(lightColorScheme),
+        scaffoldBackgroundColor: lightColorScheme.surface,
       ),
       darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: primaryColor,
-          brightness: Brightness.dark,
-        ),
+        colorScheme: darkColorScheme,
         useMaterial3: true,
         floatingActionButtonTheme: fabTheme,
         fontFamily: defaultFontFamily,
         navigationBarTheme: navTheme,
-        inputDecorationTheme: inputTheme(Brightness.dark),
+        inputDecorationTheme: inputTheme(darkColorScheme),
+        scaffoldBackgroundColor: darkColorScheme.surface,
       ),
       themeMode: ThemeMode.system,
       home: Consumer<ListService>(

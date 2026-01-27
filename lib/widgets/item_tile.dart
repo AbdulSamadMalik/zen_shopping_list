@@ -22,10 +22,7 @@ class ItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isInCart = item.isInCart;
-
-    bool _isDark() {
-      return theme.brightness == Brightness.dark;
-    }
+    final isDark = theme.brightness == Brightness.dark;
 
     return Dismissible(
       key: Key(item.id),
@@ -33,8 +30,11 @@ class ItemTile extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 16),
-        color: _isDark() ? Colors.red.shade900 : Colors.red.shade900,
-        child: Icon(PhosphorIcons.trash(), color: Colors.white),
+        color: isDark ? Colors.red.shade900 : Colors.red.shade100,
+        child: Icon(
+          PhosphorIcons.trash(),
+          color: isDark ? Colors.white : Colors.black,
+        ),
       ),
       onDismissed: (_) => onDelete(),
       child: ListTile(
