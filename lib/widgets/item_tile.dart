@@ -43,27 +43,31 @@ class ItemTile extends StatelessWidget {
         // contentPadding: .zero,
         leading: SizedBox(
           width: 40,
-          child: Checkbox(
-            // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            value: isInCart,
-            onChanged: (_) => onToggle(),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(4),
+          child: AnimatedOpacity(
+            opacity: isInCart ? 0.3 : 1,
+            duration: Duration(milliseconds: 200),
+            child: Checkbox(
+              // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              value: isInCart,
+              onChanged: (_) => onToggle(),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(4),
+              ),
+              // shape: CircleBorder(eccentricity: ),
             ),
-            // shape: CircleBorder(eccentricity: ),
           ),
         ),
         title: Text(
           item.name,
           style: TextStyle(
-            decoration: isInCart ? TextDecoration.lineThrough : null,
+            // decoration: isInCart ? TextDecoration.lineThrough : null,
             // decorationStyle: TextDecorationStyle.wavy,
-            decorationStyle: TextDecorationStyle.solid,
-            // decorationThickness: 5,
-            decorationThickness: 1.5,
-            decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
-              alpha: 0.7,
-            ),
+            // decorationStyle: TextDecorationStyle.solid,
+            // // decorationThickness: 5,
+            // decorationThickness: 1.5,
+            // decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
+            //   alpha: 0.7,
+            // ),
             // decorationColor: _isDark()
             //     ? primaryColor[700]?.withValues(alpha: 0.6)
             //     : primaryColor[300]?.withValues(alpha: 0.6),
@@ -78,18 +82,18 @@ class ItemTile extends StatelessWidget {
             final cUI = getCurrencyUIData(asyncSnapshot);
 
             return Text(
-              '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' • ${cUI.currencySymbol}${cUI.currencySpace}${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
+              '${item.quantity.toInt()} ${item.unit}${item.price != null ? ' = ${cUI.currencySymbol}${cUI.currencySpace}${(item.price! * item.quantity).toStringAsFixed(2)}' : ''}',
               style: TextStyle(
                 // fontWeight: FontWeight.w600,
                 color: isInCart
                     ? theme.disabledColor
                     : theme.textTheme.bodySmall?.color,
 
-                decoration: isInCart ? TextDecoration.lineThrough : null,
-                decorationThickness: 1,
-                decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
-                  alpha: 0.8,
-                ),
+                // decoration: isInCart ? TextDecoration.lineThrough : null,
+                // decorationThickness: 1,
+                // decorationColor: theme.colorScheme.onSurfaceVariant.withValues(
+                //   alpha: 0.8,
+                // ),
               ),
             );
           },
