@@ -2,11 +2,27 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:currency_picker/currency_picker.dart';
-import 'package:flutter/widgets.dart' show AsyncSnapshot;
+import 'package:flutter/widgets.dart' show AsyncSnapshot, debugPrint;
 import 'package:rxdart/subjects.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../utils/constants.dart';
+
+final defaultCurrency = Currency.from(
+  json: {
+    "code": "USD",
+    "name": "United States Dollar",
+    "symbol": "\$",
+    "number": 840,
+    "flag": "USD",
+    "decimal_digits": 2,
+    "name_plural": "US dollars",
+    "symbol_on_left": true,
+    "decimal_separator": ".",
+    "thousands_separator": ",",
+    "space_between_amount_and_symbol": false,
+  },
+);
 
 class _CurrencyService {
   SharedPreferences? _prefs;
@@ -35,10 +51,14 @@ class _CurrencyService {
         _subject.add(loadedCurrency);
         return loadedCurrency;
       } catch (e) {
+        debugPrint('Error loading currency: $e');
         return null;
       }
     }
-    return null;
+
+    // no currency found, save default currency
+    await saveCurrency(defaultCurrency);
+    return defaultCurrency;
   }
 
   Future<void> saveCurrency(Currency currency) async {
