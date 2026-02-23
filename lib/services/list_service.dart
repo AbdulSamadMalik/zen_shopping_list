@@ -64,7 +64,10 @@ class ListService extends ChangeNotifier {
   }
 
   Future<void> updateItem(ShoppingItem item) async {
-    if (_currentList == null) return;
+    if (_currentList == null) {
+      debugPrint('current list is null');
+      return;
+    }
 
     final updatedItems = _currentList!.items.map((i) {
       return i.id == item.id ? item : i;

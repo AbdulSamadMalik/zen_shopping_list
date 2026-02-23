@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
@@ -150,6 +151,22 @@ class _ListScreenState extends State<ListScreen> {
                 ],
               ),
             ),
+            actions: [
+              if (kDebugMode)
+                IconButton(
+                  icon: PhosphorIcon(PhosphorIcons.trash()),
+                  onPressed: () {
+                    // delete all items
+                    final list = context.read<ListService>().currentList;
+
+                    if (list == null) return;
+
+                    for (var item in list.items) {
+                      context.read<ListService>().deleteItem(item.id);
+                    }
+                  },
+                ),
+            ],
           ),
           body: Column(
             mainAxisSize: MainAxisSize.max,
