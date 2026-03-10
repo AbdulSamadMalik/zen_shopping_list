@@ -1,4 +1,7 @@
 import 'package:intl/intl.dart';
+import 'package:uuid/v4.dart';
+
+const uuid = UuidV4();
 
 class DateUtils {
   static String formatListDate(DateTime date) {
@@ -40,7 +43,10 @@ class DateUtils {
   }
 
   static String generateListId() {
-    return DateTime.now().millisecondsSinceEpoch.toString();
+    // return DateTime.now().millisecondsSinceEpoch.toString();
+
+    // better way to generate unique id
+    return uuid.generate();
   }
 
   static bool isAfterToday(DateTime date) {
