@@ -64,6 +64,7 @@ class ShoppingListApp extends StatelessWidget {
       title: 'Zen Shopping List',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
+        visualDensity: VisualDensity.standard,
         colorScheme: lightColorScheme,
         useMaterial3: true,
         floatingActionButtonTheme: fabTheme,
@@ -73,6 +74,7 @@ class ShoppingListApp extends StatelessWidget {
         scaffoldBackgroundColor: lightColorScheme.surface,
       ),
       darkTheme: ThemeData(
+        visualDensity: VisualDensity.standard,
         colorScheme: darkColorScheme,
         useMaterial3: true,
         floatingActionButtonTheme: fabTheme,
