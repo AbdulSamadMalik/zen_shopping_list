@@ -1,5 +1,6 @@
 import 'package:currency_picker/currency_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../services/currency_service.dart';
@@ -52,6 +53,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
@@ -87,6 +90,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                   selected: {themeService.themeMode},
                   onSelectionChanged: (Set<ThemeMode> newSelection) {
+                    vibrateForSettingChange();
                     themeService.setThemeMode(newSelection.first);
                   },
                 );
@@ -108,27 +112,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   child: ListView.separated(
                     scrollDirection: Axis.horizontal,
                     itemCount: _themeColors.length,
-                    separatorBuilder: (context, index) => const SizedBox(width: 12),
+                    separatorBuilder: (context, index) =>
+                        const SizedBox(width: 12),
                     itemBuilder: (context, index) {
                       final color = _themeColors[index];
-                      final isSelected = themeService.seedColor.toARGB32() == color.toARGB32();
+                      final isSelected =
+                          themeService.seedColor.toARGB32() == color.toARGB32();
                       return GestureDetector(
-                        onTap: () => themeService.setSeedColor(color),
+                        onTap: () {
+                          themeService.setSeedColor(color);
+                          vibrateForSettingChange();
+                        },
                         child: Container(
                           width: 50,
                           height: 50,
                           decoration: BoxDecoration(
                             color: color,
                             shape: BoxShape.circle,
-                            border: Border.all(
-                              color: isSelected 
-                                  ? Theme.of(context).colorScheme.onSurface
-                                  : Colors.transparent,
-                              width: isSelected ? 3 : 0,
-                            ),
+                            // border: Border.all(
+                            // color: isSelected
+                            //     ? theme.brightness == Brightness.dark
+                            //           ? theme.colorScheme.onSurface
+                            //           : theme.colorScheme.primary
+                            //     : Colors.transparent,
+                            // width: isSelected ? 3 : 0,
+                            // ),
                           ),
-                          child: isSelected 
-                              ? Icon(Icons.check, color: color.computeLuminance() > 0.5 ? Colors.black : Colors.white)
+                          child: isSelected
+                              ? Icon(
+                                  Icons.check,
+                                  size: 28,
+                                  color: color.computeLuminance() > 0.5
+                                      ? Colors.black
+                                      : Colors.white,
+                                )
                               : null,
                         ),
                       );
@@ -141,26 +158,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 16),
           const Divider(),
           ListTile(
+            contentPadding: EdgeInsets.symmetric(horizontal: 20),
             // leading: const Icon(Icons.currency_rupee_sharp),
             leading: selectedCurrency != null
-                ? buildFlagWidget(selectedCurrency!, 25)
+                ? buildFlagWidget(selectedCurrency!, 30)
                 : const Icon(Icons.currency_rupee),
-            title: const Text('Default Currency'),
-            subtitle: Text(selectedCurrency?.name ?? 'Select Currency'),
+            title: Text(
+              selectedCurrency == null ? 'Select Currency' : 'Currency',
+            ),
+            subtitle: Text(
+              selectedCurrency == null
+                  ? 'Select your preferred currency'
+                  : '${selectedCurrency?.name ?? ''} (${selectedCurrency?.code ?? ''})',
+            ),
             // trailing: const Icon(Icons.arrow_forward_ios_outlined),
-            trailing: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    selectedCurrency?.symbol ?? '',
-                    style: TextStyle(fontSize: 24),
-                  ),
-                  SizedBox(width: 28),
-                  Icon(Icons.arrow_forward_ios_outlined),
-                ],
-              ),
+            trailing: Icon(
+              Icons.arrow_forward_ios_outlined,
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
             ),
             onTap: () => {
               showCurrencyListPage(
@@ -184,4 +198,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
     );
   }
+}
+
+void vibrateForSettingChange() {
+  HapticFeedback.selectionClick();
 }
