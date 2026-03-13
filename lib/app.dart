@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import 'screens/home_screen.dart';
 import 'services/list_service.dart';
+import 'services/theme_service.dart';
 
 class ShoppingListApp extends StatelessWidget {
   const ShoppingListApp({super.key});
@@ -83,7 +84,7 @@ class ShoppingListApp extends StatelessWidget {
         inputDecorationTheme: inputTheme(darkColorScheme),
         scaffoldBackgroundColor: darkColorScheme.surface,
       ),
-      themeMode: ThemeMode.system,
+      themeMode: context.watch<ThemeService>().themeMode,
       home: Consumer<ListService>(
         builder: (context, listService, _) {
           if (listService.currentList == null) {

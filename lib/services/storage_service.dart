@@ -43,4 +43,12 @@ class StorageService {
   Future<void> setCurrentListId(String listId) async {
     await _prefs.setString(AppConstants.storageKeyCurrentListId, listId);
   }
+
+  String? getThemeMode() {
+    return _prefs.getString('theme_mode');
+  }
+
+  Future<void> setThemeMode(String mode) async {
+    await _prefs.setString('theme_mode', mode);
+  }
 }

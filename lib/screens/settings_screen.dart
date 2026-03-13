@@ -1,7 +1,9 @@
 import 'package:currency_picker/currency_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../services/currency_service.dart';
+import '../services/theme_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -40,8 +42,47 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
-      body: Column(
+      body: ListView(
         children: [
+          const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.brightness_6),
+            title: const Text('App Theme'),
+            subtitle: const Text('Select your preferred theme'),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Consumer<ThemeService>(
+              builder: (context, themeService, child) {
+                return SegmentedButton<ThemeMode>(
+                  showSelectedIcon: false,
+                  segments: const [
+                    ButtonSegment(
+                      value: ThemeMode.system,
+                      icon: Icon(Icons.settings_system_daydream),
+                      label: Text('System'),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.light,
+                      icon: Icon(Icons.light_mode),
+                      label: Text('Light'),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.dark,
+                      icon: Icon(Icons.dark_mode),
+                      label: Text('Dark'),
+                    ),
+                  ],
+                  selected: {themeService.themeMode},
+                  onSelectionChanged: (Set<ThemeMode> newSelection) {
+                    themeService.setThemeMode(newSelection.first);
+                  },
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Divider(),
           ListTile(
             // leading: const Icon(Icons.currency_rupee_sharp),
             leading: selectedCurrency != null
@@ -82,8 +123,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             },
           ),
-
-          // CurrencyListView,
         ],
       ),
     );
