@@ -31,7 +31,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
     final item = widget.itemToEdit;
     _nameController = TextEditingController(text: item?.name ?? '');
     _quantityController = TextEditingController(
-      text: item?.quantity.toInt().toString() ?? '1',
+      text: item?.quantity.toInt().toString() ?? '',
     );
     _priceController = TextEditingController(
       text: item?.price?.toString() ?? '',
@@ -66,15 +66,16 @@ class _AddItemScreenState extends State<AddItemScreen> {
   Widget build(BuildContext context) {
     final isEditing = widget.itemToEdit != null;
     final mq = MediaQuery.of(context);
-    final hPadding = (mq.size.width * 0.088).round().toDouble();
+    final hPadding = (mq.size.width * 0.07).round().toDouble();
+    final ThemeData theme = Theme.of(context);
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        title: Text(isEditing ? 'Edit Item' : 'Add Item'),
+        centerTitle: false,
+        title: Text(isEditing ? 'Edit Item' : 'Add New Item'),
         // actions: [TextButton(onPressed: _submit, child: const Text('SAVE'))],
       ),
-      // floatingActionButton: ,
       body: Form(
         key: _formKey,
         child: ListView(
@@ -91,6 +92,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               decoration: const InputDecoration(
                 labelText: 'Item name *',
                 border: OutlineInputBorder(),
+                floatingLabelBehavior: FloatingLabelBehavior.always,
               ),
               validator: (value) {
                 if (value == null || value.isEmpty) {
@@ -102,7 +104,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               },
               textInputAction: TextInputAction.next,
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
             Row(
               children: [
                 Expanded(
@@ -112,9 +114,16 @@ class _AddItemScreenState extends State<AddItemScreen> {
                     keyboardType: const TextInputType.numberWithOptions(
                       decimal: true,
                     ),
-                    decoration: const InputDecoration(
+                    decoration: InputDecoration(
                       labelText: 'Quantity',
                       border: OutlineInputBorder(),
+                      hintText: '1',
+                      hintStyle: TextStyle(
+                        color: theme.colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.5,
+                        ),
+                      ),
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
                     ),
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
@@ -122,7 +131,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                     textInputAction: TextInputAction.next,
                   ),
                 ),
-                const SizedBox(width: 20),
+                const SizedBox(width: 16),
                 Expanded(
                   flex: 3,
                   child: ExcludeFocus(
@@ -168,7 +177,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                 ),
               ],
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
             StreamBuilder(
               stream: currencyService.currencyStream,
               builder: (context, asyncSnapshot) {
@@ -183,6 +192,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
                     labelText: 'Price (per unit)',
                     border: const OutlineInputBorder(),
                     prefixText: '${cUI.currencySymbol} ',
+                    floatingLabelBehavior: FloatingLabelBehavior.always,
                   ),
                   inputFormatters: [
                     FilteringTextInputFormatter.allow(
@@ -195,7 +205,7 @@ class _AddItemScreenState extends State<AddItemScreen> {
               },
             ),
 
-            const SizedBox(height: 36),
+            const SizedBox(height: 48),
             // FilledButton.tonalIcon(
             FloatingActionButton.extended(
               // heroTag: 'add_item',
