@@ -51,4 +51,12 @@ class StorageService {
   Future<void> setThemeMode(String mode) async {
     await _prefs.setString('theme_mode', mode);
   }
+
+  int? getSeedColor() {
+    return _prefs.getInt('seed_color');
+  }
+
+  Future<void> setSeedColor(int colorValue) async {
+    await _prefs.setInt('seed_color', colorValue);
+  }
 }

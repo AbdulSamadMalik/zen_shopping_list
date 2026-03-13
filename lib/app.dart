@@ -49,7 +49,8 @@ class ShoppingListApp extends StatelessWidget {
       );
     }
 
-    const seedColor = Colors.deepPurple;
+    final themeService = context.watch<ThemeService>();
+    final seedColor = themeService.seedColor;
 
     final lightColorScheme = ColorScheme.fromSeed(
       seedColor: seedColor,

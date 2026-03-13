@@ -38,6 +38,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  static const List<Color> _themeColors = [
+    Colors.deepPurple,
+    Colors.blue,
+    Colors.cyan,
+    Colors.teal,
+    Colors.green,
+    Colors.orange,
+    Colors.deepOrange,
+    Colors.red,
+    Colors.pink,
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -47,8 +59,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 16),
           ListTile(
             leading: const Icon(Icons.brightness_6),
-            title: const Text('App Theme'),
-            subtitle: const Text('Select your preferred theme'),
+            title: const Text('App Theme Mode'),
+            subtitle: const Text('Select your preferred theme mode'),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -77,6 +89,51 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSelectionChanged: (Set<ThemeMode> newSelection) {
                     themeService.setThemeMode(newSelection.first);
                   },
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 16),
+          ListTile(
+            leading: const Icon(Icons.color_lens),
+            title: const Text('App Color'),
+            subtitle: const Text('Choose a primary color'),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+            child: Consumer<ThemeService>(
+              builder: (context, themeService, child) {
+                return SizedBox(
+                  height: 60,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: _themeColors.length,
+                    separatorBuilder: (context, index) => const SizedBox(width: 12),
+                    itemBuilder: (context, index) {
+                      final color = _themeColors[index];
+                      final isSelected = themeService.seedColor.toARGB32() == color.toARGB32();
+                      return GestureDetector(
+                        onTap: () => themeService.setSeedColor(color),
+                        child: Container(
+                          width: 50,
+                          height: 50,
+                          decoration: BoxDecoration(
+                            color: color,
+                            shape: BoxShape.circle,
+                            border: Border.all(
+                              color: isSelected 
+                                  ? Theme.of(context).colorScheme.onSurface
+                                  : Colors.transparent,
+                              width: isSelected ? 3 : 0,
+                            ),
+                          ),
+                          child: isSelected 
+                              ? Icon(Icons.check, color: color.computeLuminance() > 0.5 ? Colors.black : Colors.white)
+                              : null,
+                        ),
+                      );
+                    },
+                  ),
                 );
               },
             ),
