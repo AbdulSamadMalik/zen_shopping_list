@@ -44,16 +44,25 @@ class ItemTile extends StatelessWidget {
         contentPadding: EdgeInsets.symmetric(horizontal: 16),
         minTileHeight: 66, // default is 72,
         // contentPadding: .zero,
-        leading: SizedBox(
-          width: 40,
-          child: AnimatedOpacity(
-            opacity: isInCart ? 0.3 : 1,
-            duration: Duration(milliseconds: 200),
+        leading: AnimatedOpacity(
+          opacity: isInCart ? 0.3 : 1,
+          duration: Duration(milliseconds: 200),
+          child: Transform.scale(
+            scale: true ? 1.1 : 1,
             child: Checkbox(
+              // splashRadius: 48,
+              // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
               value: isInCart,
               onChanged: (_) => onToggle(),
-              shape: RoundedRectangleBorder(
+              side: BorderSide(
+                color: theme.colorScheme.onSurfaceVariant.withValues(
+                  alpha: 0.8,
+                ),
+                width: 1.5,
+              ),
+              shape: RoundedSuperellipseBorder(
+                // borderRadius: BorderRadius.circular(7),
                 borderRadius: BorderRadius.circular(4),
               ),
               // shape: CircleBorder(eccentricity: ),
