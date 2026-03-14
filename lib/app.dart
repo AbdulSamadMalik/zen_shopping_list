@@ -25,7 +25,7 @@ class ShoppingListApp extends StatelessWidget {
     final navTheme = NavigationBarThemeData(
       labelTextStyle: WidgetStateProperty.all<TextStyle>(
         TextStyle(
-          fontSize: 12,
+          fontSize: 13,
           fontWeight: FontWeight.w700,
           fontFamily: defaultFontFamily,
           height: 1.7,
