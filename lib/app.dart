@@ -63,7 +63,7 @@ class ShoppingListApp extends StatelessWidget {
     );
 
     return MaterialApp(
-      title: 'Zen Shopping List',
+      title: 'Shopping List',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         visualDensity: VisualDensity.standard,
