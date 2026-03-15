@@ -32,6 +32,8 @@ class ListService extends ChangeNotifier {
 
     await _persist();
     notifyListeners();
+
+    debugPrint('ListService initialized');
   }
 
   ShoppingList _findOrCreateTodayList() {

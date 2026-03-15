@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
 import 'package:provider/provider.dart';
+import 'package:shopping_list_flutter/services/haptic_service.dart';
 import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
@@ -190,8 +191,13 @@ class _ListScreenState extends State<ListScreen> {
                             final item = items[index];
                             return ItemTile(
                               item: item,
-                              onToggle: () =>
-                                  listService.toggleItemInCart(item.id),
+                              onToggle: () async {
+                                listService.toggleItemInCart(item.id);
+
+                                !item.isInCart
+                                    ? HapticService.toggleOff()
+                                    : HapticService.toggleOn();
+                              },
                               onEdit: () => _editItem(context, item),
                               onDelete: () => listService.deleteItem(item.id),
                             );

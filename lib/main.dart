@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'app.dart';
+import 'services/haptic_service.dart';
 import 'services/list_service.dart';
 import 'services/storage_service.dart';
 import 'services/theme_service.dart';
@@ -12,7 +13,7 @@ void main() async {
   final storage = await StorageService.getInstance();
   final listService = ListService(storage);
   final themeService = ThemeService(storage);
-  await listService.initialize();
+  await Future.wait([listService.initialize(), HapticService.initialize()]);
 
   runApp(
     MultiProvider(
