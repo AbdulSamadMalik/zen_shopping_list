@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shopping_list_flutter/models/shopping_list.dart';
 import 'package:shopping_list_flutter/screens/settings_screen.dart';
 
