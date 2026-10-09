@@ -24,6 +24,8 @@ class HistoryScreen extends StatelessWidget {
     final listService = context.read<ListService>();
     final isCurrentList = listService.currentList?.id == list.id;
 
+    final theme = Theme.of(context);
+
     await showModalBottomSheet(
       context: context,
       builder: (context) => Container(
@@ -42,27 +44,26 @@ class HistoryScreen extends StatelessWidget {
                     Expanded(
                       child: Text(
                         list.name,
-                        style: Theme.of(context).textTheme.headlineSmall,
+                        style: theme.textTheme.headlineSmall,
                       ),
                     ),
                     if (isCurrentList)
                       Chip(
+                        shape: StadiumBorder(),
                         side: BorderSide.none,
                         label: const Text(
                           'Selected',
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
-                        backgroundColor: Theme.of(
-                          context,
-                        ).colorScheme.primaryContainer,
+                        backgroundColor: theme.colorScheme.primaryContainer,
                       ),
                   ],
                 ),
                 const SizedBox(height: 8),
                 Text(
                   _formatDate(list.createdAt),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 const SizedBox(height: 24),
@@ -91,6 +92,7 @@ class HistoryScreen extends StatelessWidget {
                 if (!isCurrentList)
                   SizedBox(
                     width: double.infinity,
+                    height: 48,
                     child: FilledButton.icon(
                       onPressed: () async {
                         await listService.switchToList(list.id);
@@ -120,8 +122,14 @@ class HistoryScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bodyColor = theme.colorScheme.surfaceContainer;
+
+    bool isDark() => theme.colorScheme.brightness == Brightness.dark;
+
     return Scaffold(
-      appBar: AppBar(title: const Text('History')),
+      backgroundColor: bodyColor,
+      appBar: AppBar(title: const Text('History'), backgroundColor: bodyColor),
       body: Consumer<ListService>(
         builder: (context, listService, _) {
           final allLists = listService.allLists;
@@ -133,23 +141,19 @@ class HistoryScreen extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    Icons.history,
-                    size: 64,
-                    color: Theme.of(context).disabledColor,
-                  ),
+                  Icon(Icons.history, size: 64, color: theme.disabledColor),
                   const SizedBox(height: 16),
                   Text(
                     'No history yet',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: Theme.of(context).disabledColor,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: theme.disabledColor,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Your past lists will appear here',
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).disabledColor,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.disabledColor,
                     ),
                   ),
                 ],
@@ -165,25 +169,56 @@ class HistoryScreen extends StatelessWidget {
               final isCurrentList = listService.currentList?.id == list.id;
 
               return Card(
+                color: (isDark()
+                    ? theme.colorScheme.surfaceContainerHighest.withValues(
+                        alpha: 0.6,
+                      )
+                    : Colors.white.withValues(alpha: 0.8)),
                 clipBehavior: Clip.antiAlias,
                 elevation: 0,
-                margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                margin: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                ).copyWith(bottom: 2),
+                shape: RoundedRectangleBorder(
+                  // borderRadius: BorderRadius.circular(24),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(index == 0 ? 20 : 8),
+                    topRight: Radius.circular(index == 0 ? 20 : 8),
+                    bottomLeft: Radius.circular(
+                      index == sortedLists.length - 1 ? 20 : 8,
+                    ),
+                    bottomRight: Radius.circular(
+                      index == sortedLists.length - 1 ? 20 : 8,
+                    ),
+                  ),
+                  // side: BorderSide(
+                  //   width: 1,
+                  //   // color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                  //   color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                  // ),
+                ),
                 child: ListTile(
+                  splashColor: Colors.transparent,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 8,
                   ),
                   leading: CircleAvatar(
+                    radius: 26,
                     backgroundColor: isCurrentList
-                        ? Theme.of(context).colorScheme.primary
-                        : Theme.of(context).colorScheme.surfaceContainerHighest,
+                        ? theme.colorScheme.primary
+                        : (isDark()
+                              ? Colors.white.withValues(alpha: 0.1)
+                              : theme.colorScheme.surfaceContainerHigh
+                                    .withValues(alpha: 0.8)),
                     child: Icon(
+                      size: 26,
+                      color: isCurrentList
+                          ? theme.colorScheme.onPrimary
+                          : theme.colorScheme.onSurfaceVariant,
                       isCurrentList
                           ? PhosphorIcons.shoppingBag()
                           : PhosphorIcons.clockCounterClockwise(),
-                      color: isCurrentList
-                          ? Theme.of(context).colorScheme.onPrimary
-                          : Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   title: Text(
@@ -217,7 +252,9 @@ class HistoryScreen extends StatelessWidget {
                       Text(_getRelativeDate(list.createdAt)),
                     ],
                   ),
-                  trailing: const Icon(Icons.chevron_right),
+                  trailing: Icon(
+                    PhosphorIcons.caretRight(PhosphorIconsStyle.regular),
+                  ),
                   onTap: () => _showListDetails(context, list),
                 ),
               );
@@ -242,6 +279,10 @@ class _InfoRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final textStyle = Theme.of(
+      context,
+    ).textTheme.bodyLarge?.copyWith(letterSpacing: -0.2);
+
     return Row(
       children: [
         // Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
@@ -249,17 +290,10 @@ class _InfoRow extends StatelessWidget {
         Expanded(
           child: Text(
             label,
-            style: Theme.of(
-              context,
-            ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w400),
+            style: textStyle?.copyWith(fontWeight: FontWeight.w500),
           ),
         ),
-        Text(
-          value,
-          style: Theme.of(
-            context,
-          ).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.bold),
-        ),
+        Text(value, style: textStyle?.copyWith(fontWeight: FontWeight.bold)),
       ],
     );
   }
