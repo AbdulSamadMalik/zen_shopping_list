@@ -194,7 +194,7 @@ class _ListScreenState extends State<ListScreen> {
                               onToggle: () async {
                                 listService.toggleItemInCart(item.id);
 
-                                !item.isInCart
+                                item.isInCart
                                     ? HapticService.toggleOff()
                                     : HapticService.toggleOn();
                               },
