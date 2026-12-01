@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shopping_list_flutter/models/shopping_list.dart';
 import 'package:shopping_list_flutter/screens/settings_screen.dart';
+import 'package:shopping_list_flutter/utils/theme.dart';
 
 import 'history_screen.dart';
 import 'list_screen.dart';
@@ -39,6 +40,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ],
       ),
       bottomNavigationBar: NavigationBar(
+        backgroundColor: isDark(context)
+            ? theme.colorScheme.surfaceContainerHigh
+            : null,
         indicatorColor: theme.colorScheme.primaryContainer,
         overlayColor: WidgetStatePropertyAll(
           theme.colorScheme.primaryContainer,

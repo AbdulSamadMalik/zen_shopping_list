@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:shopping_list_flutter/services/currency_service.dart';
+import 'package:shopping_list_flutter/utils/theme.dart';
 import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
@@ -23,7 +24,6 @@ class ItemTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isInCart = item.isInCart;
-    final isDark = theme.brightness == Brightness.dark;
 
     return Dismissible(
       key: Key(item.id),
@@ -31,10 +31,10 @@ class ItemTile extends StatelessWidget {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 16),
-        color: isDark ? Colors.red.shade900 : Colors.red.shade100,
+        color: isDark(context) ? Colors.red.shade900 : Colors.red.shade100,
         child: Icon(
           PhosphorIcons.trash(),
-          color: isDark ? Colors.white : Colors.black,
+          color: isDark(context) ? Colors.white : Colors.black,
         ),
       ),
       onDismissed: (_) => onDelete(),
@@ -48,7 +48,7 @@ class ItemTile extends StatelessWidget {
           opacity: isInCart ? 0.3 : 1,
           duration: Duration(milliseconds: 200),
           child: Transform.scale(
-            scale: true ? 1.1 : 1,
+            scale: 1.1,
             child: Checkbox(
               // splashRadius: 48,
               // materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,

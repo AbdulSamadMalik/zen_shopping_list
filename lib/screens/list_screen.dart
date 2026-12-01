@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:shopping_list_flutter/services/haptic_service.dart';
+import 'package:shopping_list_flutter/utils/theme.dart';
 import 'package:shopping_list_flutter/widgets/svg_icon.dart';
 
 import '../models/shopping_item.dart';
@@ -89,9 +90,16 @@ class _ListScreenState extends State<ListScreen> {
         final items = list.items;
         final hasItems = items.isNotEmpty;
 
+        final ThemeData theme = Theme.of(context);
+        final bodyColor = isDark(context)
+            ? theme.colorScheme.surfaceContainer
+            : theme.colorScheme.surface;
+
         return Scaffold(
+          backgroundColor: bodyColor,
           resizeToAvoidBottomInset: false,
           appBar: AppBar(
+            backgroundColor: bodyColor,
             // actions: [SupportButton()],
             // actionsPadding: EdgeInsets.only(right: 16),
             toolbarHeight: kToolbarHeight + 16,
